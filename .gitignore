@@ -1,0 +1,19 @@
+# 계정 정보가 담긴 로컬 설정 파일
+src/main/resources/config/application.properties
+
+# Maven 빌드 결과물
+target/
+
+# Eclipse / STS
+.classpath
+.project
+.settings/
+.springBeans
+
+# IntelliJ
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
