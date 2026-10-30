@@ -120,7 +120,7 @@
 					<div>주소록</div>
 				</a>
 			</div>
-			<c:if test="${not empty login and login.employee_userid == 'root' }">
+			<c:if test="${not empty login and login.admin }">
 				<div class="sideMenu">
 					<a href="${cpath }/administrator/admin_main">
 						<div>

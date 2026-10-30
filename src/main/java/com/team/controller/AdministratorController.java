@@ -68,7 +68,8 @@ public class AdministratorController {
 		return "redirect:/administrator/member_list";
 	}
 	
-	@GetMapping("/member_delete/{employee_idx}")
+	// 데이터를 삭제하는 요청이므로 링크(GET)로 호출되지 않도록 POST만 허용한다
+	@PostMapping("/member_delete/{employee_idx}")
 	public String memberDelete(@PathVariable("employee_idx") int idx) {
 		int row = administratorService.deleteMember(idx);
 		System.out.println(row + "행이 삭제되었습니다.");

@@ -198,6 +198,12 @@ public class EmployeesDTO {
 	public void setUpload_profileImg(MultipartFile upload_profileImg) {
 		this.upload_profileImg = upload_profileImg;
 	}
+
+
+	// 관리자 여부 (관리자 계정의 아이디는 root)
+	public boolean isAdmin() {
+		return "root".equals(employee_userid);
+	}
 	
 	
 

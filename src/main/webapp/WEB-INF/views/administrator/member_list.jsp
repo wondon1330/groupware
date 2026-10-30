@@ -81,9 +81,9 @@
 		tag += `		</a>`
 		tag += `	</div>`
 		tag += `	<div>`
-		tag += `		<a href="${cpath }/administrator/member_delete/${dto.employee_idx}">`
-		tag += `			<button id="deleteBtn">삭제</button>`
-		tag += `		</a>`
+		tag += `		<form method="POST" action="${cpath }/administrator/member_delete/${dto.employee_idx}" style="margin: 0;" onsubmit="return confirm('사원을 삭제하시겠습니까?')">`
+		tag += `			<button>삭제</button>`
+		tag += `		</form>`
 		tag += `	</div>`
 		tag += '</div>'
 		tag += `</c:forEach>`
