@@ -1,8 +1,11 @@
 package com.team.model;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class PagingDTO {
+   
+   private static final List<String> SEARCH_COLUMNS = Arrays.asList("board_title", "employee_name");
    
    private int page;         // 사용자가 요청한 페이지 번호
    private int offset;         // idx역순으로 정렬했을 때 시작지점에서 건너뛰는 개수
@@ -162,8 +165,9 @@ private int perSection = 10;   // 쪽번호 개수
    public String getBd_column() {
       return bd_column;
    }
+   // 컬럼명은 SQL에 ${}로 그대로 들어가므로, 검색 화면에서 제공하는 컬럼만 허용한다
    public void setBd_column(String bd_column) {
-      this.bd_column = bd_column;
+      this.bd_column = SEARCH_COLUMNS.contains(bd_column) ? bd_column : null;
    }
    public String getBd_search() {
       return bd_search;

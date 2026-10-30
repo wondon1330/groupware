@@ -100,7 +100,7 @@
 	
 	<select id="receiveMailNoReadCount" parameterType="mail">
 		select count(*) from mail
-		where mail_read = ${0} and mail_receiver= #{mail}
+		where mail_read = 0 and mail_receiver= #{mail}
 	</select>
 	<select id="selectSalt" parameterType="employees" resultType="employees">
 		select salt from employees where employee_userid = #{employee_userid}

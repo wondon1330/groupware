@@ -14,7 +14,7 @@
          left join employees E
          on B.writer_id = E.employee_idx 
          <if test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""' >
-            where ${bd_column} like '%${bd_search}%'
+            where ${bd_column} like '%'||#{bd_search}||'%'
          </if>
          order by board_idx desc
          offset #{offset} rows
@@ -25,7 +25,7 @@
       	left join employees E
       	on B.writer_id = E.employee_idx
          <if test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""' >
-            where ${bd_column} like '%${bd_search}%'
+            where ${bd_column} like '%'||#{bd_search}||'%'
          </if>
    </select>
    <select id="selectOne" parameterType="int" resultType="board">
@@ -43,7 +43,7 @@
          on B.writer_id = E.employee_idx
          where B.board_category = '공지사항'
          <if   test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""'>
-            and ${bd_column} like '%${bd_search}%'
+            and ${bd_column} like '%'||#{bd_search}||'%'
          </if>
          order by B.board_idx desc
          offset #{offset} rows
@@ -58,8 +58,8 @@
       left join employees E
       on B.writer_id = E.employee_idx
             where B.board_category = '공지사항'
-         <if test='bd_search != null and bd_search != ""' >
-            and ${bd_column} like '%${bd_search}%'
+         <if test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""' >
+            and ${bd_column} like '%'||#{bd_search}||'%'
          </if>   
    </select>
    <select id="homeNotice" resultType="board">
@@ -85,7 +85,7 @@
          on B.writer_id = E.employee_idx    
          where B.board_category = '건의사항'
          <if test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""'>
-            and ${bd_column} like '%${bd_search}%'
+            and ${bd_column} like '%'||#{bd_search}||'%'
          </if>
          order by B.board_idx desc
          offset #{offset} rows
@@ -100,8 +100,8 @@
       inner join employees E
       on B.writer_id = E.employee_idx
             where B.board_category = '건의사항'
-         <if test='bd_search != null and bd_search != ""' >
-            and ${bd_column} like '%${bd_search}%'
+         <if test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""' >
+            and ${bd_column} like '%'||#{bd_search}||'%'
          </if>   
    </select>
    <select id="selectHumanList" resultType="employees">
@@ -127,7 +127,7 @@
          left join employees E
          on C.writer_id = E.employee_idx
          <if   test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""'>
-         where ${bd_column} like '%${bd_search}%'
+         where ${bd_column} like '%'||#{bd_search}||'%'
          </if>
          order by C.club_idx desc
          offset #{offset} rows
@@ -138,7 +138,7 @@
       left join employees E
       on C.writer_id = E.employee_idx
          <if   test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""'>
-          where ${bd_column} like '%${bd_search}%'
+          where ${bd_column} like '%'||#{bd_search}||'%'
          </if>   
    </select>
    <select id="selectOneClub" parameterType="int" resultType="board">
@@ -149,7 +149,7 @@
    </select>
    <insert id="clubInsert" parameterType="board">
    		insert into board_club (board_title, board_content, club_name, writer_id) values
-   		 (#{board_title}, #{board_content}, #{board_category}, ${employee_idx})
+   		 (#{board_title}, #{board_content}, #{board_category}, #{employee_idx})
    </insert>
    <update id="clubUpdate" parameterType="board">
    		update board_club
@@ -167,8 +167,8 @@
       left join employees E
       on B.writer_id = E.employee_idx
             where B.board_category = '경조사'
-         <if test='bd_search != null and bd_search != ""' >
-            and ${bd_column} like '%${bd_search}%'
+         <if test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""' >
+            and ${bd_column} like '%'||#{bd_search}||'%'
          </if>   
    </select>
    <select id="selectEvent" parameterType="paging" resultType="board" >
@@ -177,7 +177,7 @@
          on B.writer_id = E.employee_idx 
          where B.board_category = '경조사'
          <if test='bd_column != null and bd_column != "" and bd_search != null and bd_search != ""'>
-            and ${bd_column} like '%${bd_search}%'
+            and ${bd_column} like '%'||#{bd_search}||'%'
          </if>
          order by B.board_idx desc
          offset #{offset} rows
@@ -213,7 +213,7 @@
    
    <select id="selectSendReceiver" parameterType="int" resultType="receiver">
       select * from sendReceiver
-         where sender = ${sender}
+         where sender = #{sender}
    </select>
    
    <select id="homeEvent" resultType="board">

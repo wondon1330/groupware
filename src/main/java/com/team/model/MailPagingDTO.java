@@ -1,8 +1,11 @@
 package com.team.model;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class MailPagingDTO {
+   
+   private static final List<String> SEARCH_COLUMNS = Arrays.asList("mail_title", "mail_writer", "mail_receiver");
    
    private int page;         // 사용자가 요청한 페이지 번호
    private int offset;         // idx역순으로 정렬했을 때 시작지점에서 건너뛰는 개수
@@ -114,8 +117,9 @@ public class MailPagingDTO {
 	return mail_column;
    }
 
+	// 컬럼명은 SQL에 ${}로 그대로 들어가므로, 검색 화면에서 제공하는 컬럼만 허용한다
 	public void setMail_column(String mail_column) {
-		this.mail_column = mail_column;
+		this.mail_column = SEARCH_COLUMNS.contains(mail_column) ? mail_column : null;
 	}
 	
 	public String getMail_search() {

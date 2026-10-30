@@ -10,7 +10,7 @@
 	<select id="selectAllRecieveList"  parameterType="mailpaging" resultType="mail">
 	select * from mail 
           where mail_receiver = #{mail}
-         <if test="mail_search != null and mail_search != ''" >
+         <if test="mail_column != null and mail_search != null and mail_search != ''" >
             and ${mail_column} like '%'||#{mail_search}||'%'
          </if>
         
@@ -23,7 +23,7 @@
 	<select id="selectAllSenderList"  parameterType="string" resultType="mail">
 	select * from mail_sender 
           where mail_writer = #{mail}
-         <if test="mail_search != null and mail_search != ''" >
+         <if test="mail_column != null and mail_search != null and mail_search != ''" >
             and ${mail_column} like '%'||#{mail_search}||'%'
          </if>
         
@@ -35,7 +35,7 @@
 	<select id="selectAllDeleteList"  parameterType="string" resultType="mail">
 	select * from mail_delete 
           where mail_receiver = #{mail}
-         <if test="mail_search != null and mail_search != ''" >
+         <if test="mail_column != null and mail_search != null and mail_search != ''" >
             and ${mail_column} like '%'||#{mail_search}||'%'
          </if>
         
@@ -46,33 +46,33 @@
 	
 	<select id="receiveMailNoReadCount" parameterType="mail">
 		select count(*) from mail
-		where mail_read = ${0} and mail_receiver= #{mail}
+		where mail_read = 0 and mail_receiver= #{mail}
 	</select>
 	
 	<select id="deleteMailNoReadCount" parameterType="mail">
 		select count(*) from mail_delete
-		where mail_read = ${1} 
+		where mail_read = 1 
 	</select>
 	
 
 	
 	<select id="receivePageCount" parameterType="mailpaging">
 		select count(*) from mail
-         <if test="mail_column != null and mail_search != ''" >
+         <if test="mail_column != null and mail_search != null and mail_search != ''" >
             where ${mail_column} like '%'||#{mail_search}||'%'
          </if>
 	</select>
 	
 	<select id="senderPageCount" parameterType="mailpaging">
 		select count(*) from mail_sender
-         <if test="mail_column != null and mail_search != ''" >
+         <if test="mail_column != null and mail_search != null and mail_search != ''" >
             where ${mail_column} like '%'||#{mail_search}||'%'
          </if>
 	</select>
 	
 	<select id="deletePageCount" parameterType="mailpaging">
 		select count(*) from mail_delete
-         <if test="mail_column != null and mail_search != ''" >
+         <if test="mail_column != null and mail_search != null and mail_search != ''" >
             where ${mail_column} like '%'||#{mail_search}||'%'
          </if>
 	</select>
@@ -144,13 +144,13 @@
 	
 	<select id="recievePageCount" parameterType="mailpaging">
 		select count(*) from mail
-         <if test="mail_column != null and mail_search != ''" >
+         <if test="mail_column != null and mail_search != null and mail_search != ''" >
             where ${mail_column} like '%'||#{mail_search}||'%'
          </if>
 	</select>
 	
 	<update id="read" parameterType="int">
-	update mail set mail_read = ${1}
+	update mail set mail_read = 1
 	where mail_idx = #{idx} 
 	</update>
 	

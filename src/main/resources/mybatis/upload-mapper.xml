@@ -6,7 +6,7 @@
 <mapper namespace="com.team.repository.FileUploadDAO">
    
    <insert id="insertNotice" parameterType="upload">
-      insert into board (board_title, board_content, board_category, writer_id) values (#{board_title}, #{board_content}, #{board_category}, ${employee_idx})
+      insert into board (board_title, board_content, board_category, writer_id) values (#{board_title}, #{board_content}, #{board_category}, #{employee_idx})
    </insert>
    
    <select id="fileDelete" parameterType="int" resultType="string">
@@ -21,7 +21,7 @@
    
    <insert id="insertEvent" parameterType="upload">
      insert all
-         into board (board_title, board_content, board_category, writer_id) values (#{board_title}, #{board_content}, #{board_category}, ${employee_idx})
+         into board (board_title, board_content, board_category, writer_id) values (#{board_title}, #{board_content}, #{board_category}, #{employee_idx})
          into address (address_value, placeName, board_id) values (#{address_value},#{placeName},board_seq.nextval)
          select * from dual
    </insert>
