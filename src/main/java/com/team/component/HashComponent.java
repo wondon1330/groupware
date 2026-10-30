@@ -23,4 +23,14 @@ public class HashComponent {
 		}
 		return hash;
 	}
+
+	// 비밀번호 저장 및 비교에 사용하는 해시 (Salt + Key Stretching)
+	// 회원 등록, 로그인, 비밀번호 변경, 비밀번호 재설정이 모두 이 함수를 사용해야 같은 값이 나온다
+	public String getSaltedHash(String password, String salt) {
+		String hash = getHash(password + salt);
+		for(int i = 0; i < 10000; i++) {
+			hash = getHash(hash);
+		}
+		return hash;
+	}
 }

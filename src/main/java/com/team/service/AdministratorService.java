@@ -42,11 +42,7 @@ public class AdministratorService {
 
 		dto.setSalt(salt);
 
-		String userpw = hashComponent.getHash((dto.getEmployee_userpw() + dto.getSalt()));
-		for(int i = 0; i < 10000; i++) {
-			userpw = hashComponent.getHash(userpw);
-		}
-		dto.setEmployee_userpw(userpw);
+		dto.setEmployee_userpw(hashComponent.getSaltedHash(dto.getEmployee_userpw(), dto.getSalt()));
 		return dao.insertMember(dto);
 	}
 	@Autowired HomeDAO homeDAO;

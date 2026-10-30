@@ -98,14 +98,8 @@ public class HomeService {
 //		System.out.println("해시처리 전 userpw : " + userpw);
 //		System.out.println("해시처리 전 salt : " + salt);
 //		System.out.println("userpw + salt : " + userpw + salt);
-		String hash = hashComponent.getHash(userpw + salt);
-//		System.out.println("해시처리 한 번한 값 : " + hash);
-		for(int i = 0; i < 10000; i++) {
-			String tmp = hash + salt;
-			hash = hashComponent.getHash(tmp);
-		}
-		System.out.println("해시처리 10000번한 값 : " + hash);
-		dto.setEmployee_userpw(hash);
+		// 로그인(selectOne)과 같은 방식으로 해싱해야 임시 비밀번호로 로그인할 수 있다
+		dto.setEmployee_userpw(hashComponent.getSaltedHash(userpw, salt));
 		int row = dao.resetPassword(dto);
 		
 		// 변경이 성공적으로 수행되었다면, 이메일 전송
@@ -124,11 +118,7 @@ public class HomeService {
 	
 	public EmployeesDTO selectOne(EmployeesDTO dto) {
 		EmployeesDTO salt = selectSalt(dto);
-		String saltedHash = hashComponent.getHash((dto.getEmployee_userpw() + salt.getSalt()));
-		for(int i = 0; i < 10000; i++) {
-			saltedHash = hashComponent.getHash(saltedHash);
-		}
-		dto.setEmployee_userpw(saltedHash);
+		dto.setEmployee_userpw(hashComponent.getSaltedHash(dto.getEmployee_userpw(), salt.getSalt()));
 		EmployeesDTO login = dao.selectOne(dto);
 		return login;
 	}
@@ -264,11 +254,7 @@ public class HomeService {
 			        }
 			      salt += sb.toString();
 			      dto.setSalt(salt);
-			      String saltedHash = hashComponent.getHash((dto.getEmployee_userpw() + dto.getSalt()));
-			      for(int i = 0; i < 10000; i++) {
-			         saltedHash = hashComponent.getHash(saltedHash);
-			      }
-			      dto.setEmployee_userpw(saltedHash);
+			      dto.setEmployee_userpw(hashComponent.getSaltedHash(dto.getEmployee_userpw(), dto.getSalt()));
 			      session.invalidate();
 			      return dao.updatePw(dto);
 			   }
