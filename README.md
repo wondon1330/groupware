@@ -254,6 +254,8 @@
 
 메일 발송 용도의 계정 정보(아이디/비밀번호)가 담긴 txt 파일을 임의의 경로(src/main/resources/)에 넣어둔 다음, 경로 지정과 계정 정보 불러오기, 환경설정을 통한 SMTP 활용법입니다.
 
+> <b>개선</b> : 계정 정보가 담긴 txt 파일이 저장소에 함께 올라가는 문제가 있어, 현재는 git에서 제외된 `config/application.properties` 또는 환경변수에서 `@Value`로 주입받도록 변경했습니다. (아래 <b>보안 및 품질 개선</b> 참고)
+
 <br>
 
 <h3>발송된 임시 비밀번호로 로그인</h3>
@@ -261,6 +263,29 @@
 ![image](https://github.com/wondon1330/groupware/assets/134644570/2929d94a-2d67-4d7f-bbbd-e3d0d82ab61c)
 
 사용자 개인의 복구 이메일 주소로 발송된 <b>임시 비밀번호</b>로 <b>로그인</b>이 가능합니다.
+<hr>
+
+<h2>보안 및 품질 개선 (리팩토링)</h2>
+
+프로젝트 종료 후 코드를 다시 점검하면서 발견한 문제를 수정했습니다. 각 항목은 커밋 단위로 나누어 변경 전/후를 확인할 수 있습니다.
+
+| 구분 | 문제 | 개선 |
+|---|---|---|
+| 계정 정보 노출 | DB 접속 정보가 `root-context.xml`에, SMTP 계정이 `mailAccount.txt`에 평문으로 커밋됨 | `${db.*}`, `${mail.*}` 플레이스홀더로 바꾸고 실제 값은 git에서 제외된 설정 파일 또는 환경변수로 주입 |
+| 인증 누락 | 로그인 인터셉터가 일부 경로에만 적용되어 `/contactList`, `/approvalLog`, `/getChatList` 등 Ajax API와 업로드 파일을 로그인 없이 조회 가능 | 전체 경로(`/**`)에 적용하고 로그인 전 경로만 예외로 두는 방식(화이트리스트)으로 변경 |
+| 권한 검사 누락 | 관리자 메뉴를 화면에서만 숨겨, URL을 직접 입력하면 일반 사원도 회원 삭제 가능 | `AdminInterceptor`를 추가해 서버에서 관리자 여부를 확인하고, 회원 삭제는 GET 링크 대신 POST 폼으로 변경 |
+| SQL Injection | 게시판 검색어가 `'%${bd_search}%'`로 SQL에 그대로 삽입되고, 검색 컬럼도 `${}`로 전달됨 | 검색어는 `#{}` 바인딩으로 바꾸고, 검색 컬럼은 DTO에서 허용된 컬럼만 받도록 검증 |
+| 기능 오류 | 비밀번호 재설정과 로그인의 해시 계산 방식이 달라 임시 비밀번호로 로그인 불가 | `HashComponent.getSaltedHash()`로 해싱 로직을 한 곳에 모으고 단위 테스트(`HashComponentTest`) 추가 |
+
+<br>
+
+<h2>실행 방법</h2>
+
+1. Oracle DB에 테이블을 생성합니다.
+2. `src/main/resources/config/application.properties.example` 파일을 같은 폴더에 `application.properties`로 복사한 뒤 DB, SMTP 계정 정보를 입력합니다.
+   (운영 환경에서는 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `MAIL_USERNAME`, `MAIL_PASSWORD` 환경변수로도 지정할 수 있습니다.)
+3. `mvn package`로 빌드한 WAR 파일을 Tomcat 9에 배포합니다.
+
 <hr>
 
 .
