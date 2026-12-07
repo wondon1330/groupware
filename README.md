@@ -56,7 +56,7 @@
 
 <h2>DB 사원 테이블</h2>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/33fdd0a0-dac3-4be2-8aaa-033de15f0eeb)
+>![image](https://github.com/user-attachments/assets/33fdd0a0-dac3-4be2-8aaa-033de15f0eeb)
 <br>
 
 <b>회원 정보</b>를 담을 employees <b>테이블</b> 구성입니다.
@@ -66,8 +66,8 @@
 <hr>
 <h2>회원 CRUD</h2>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/36290150-c371-4e66-a00c-77e5ca419673)
-![image](https://github.com/wondon1330/groupware/assets/134644570/1083940d-91e6-4f42-b1f6-ef62df876a1b)
+![image](https://github.com/user-attachments/assets/36290150-c371-4e66-a00c-77e5ca419673)
+![image](https://github.com/user-attachments/assets/1083940d-91e6-4f42-b1f6-ef62df876a1b)
 
 <b>회원 CRUD</b> 페이지 일부 입니다.
 특정 권한이 있는 관리자가 <b>사용자 추가/삭제, 정보 조회/수정</b>이 가능합니다.
@@ -76,7 +76,7 @@
 
 <h2>SALT</h2>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/446c1070-193f-46f8-9864-306edab73344)
+![image](https://github.com/user-attachments/assets/446c1070-193f-46f8-9864-306edab73344)
 
 <b>입력한 회원 정보 값</b>을 <b>DB</b>에 저장시킵니다. 이 때, <b>계정마다</b> 고유의 랜덤 <b>Salt</b>값을 부여받게 됩니다. 
 <br><br>
@@ -88,7 +88,7 @@
 
 <h3>단방향</h3>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/2ad854c7-aa6c-4168-b09b-84c1ebb14e0c)
+>![image](https://github.com/user-attachments/assets/2ad854c7-aa6c-4168-b09b-84c1ebb14e0c)
 <br>
 <b>평문</b>을 그대로 DB에 저장되어 보여지는 것을 방지하고자 <b>해싱</b>을 통해 <b>암호화</b>를 하였으나,
 <br>
@@ -97,7 +97,7 @@
 
 <h3>Rainbow Table</h3>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/e775ad34-ec8a-4d44-a274-b98847812168)
+>![image](https://github.com/user-attachments/assets/e775ad34-ec8a-4d44-a274-b98847812168)
 <br>
 <b>동일한 패스워드</b>를 입력한 사용자끼리는 <b>동일한 해시 값</b>을 가지기 때문에 보안 수준이 제 기준에는 부합하지 않는다고 판단하였습니다.
 <br><br>
@@ -105,7 +105,7 @@
 
 <h2>Hash Salting(Password + Salt)</h2>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/f1a5645c-982d-4a9f-b883-3b89ba639040)
+![image](https://github.com/user-attachments/assets/f1a5645c-982d-4a9f-b883-3b89ba639040)
 
 사용자 계정 단위의 고유 <b>솔트</b>(단방향 함수의 추가 입력으로 사용되는 랜덤 데이터)를 추가함으로써 끝내 원하던 결과를 도출해낼 수 있었습니다.
 입력한 패스워드 원문에 임의의 문자값인 솔트 값을 이어 덧붙여서 해시처리를 하게됩니다. 이런 식으로 <b>같은 패스워드를 입력</b>하더라도 DB에는 값이 <b>서로 다르게 저장</b>되게 됩니다.
@@ -114,7 +114,7 @@
 
 <h2>Salted Hash + Key Stretching</h2>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/63453808-aa23-46ff-b8da-9a8628c34d70)
+![image](https://github.com/user-attachments/assets/63453808-aa23-46ff-b8da-9a8628c34d70)
 
 로직은 이렇습니다.
 사용자가 입력한 값을 해싱하여 digest된 값을 반환합니다. 그 과정에서 동일한 메시지는 동일한 값을 반환하는 것을 확인해볼 수 있었습니다. 여기서 입력값에 임의의 랜덤한 문자열의 솔트를 이어 붙인 문자열을 해싱하여 digest된 결과를 확인해보면 이전과는 다른 결과 값이 나오게 됩니다. 그리고 복호화를 조금 더 어렵게 만들기 위해서 해싱을 여러번 처리<b>(Key Streching)</b>할 수 있게 반복문을 사용하였습니다.
@@ -122,7 +122,7 @@
 
 <h2>HASH 값 반환 코드</h2>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/2e7b8960-cf8d-4ac2-a4cd-43c93ccbb168)
+>![image](https://github.com/user-attachments/assets/2e7b8960-cf8d-4ac2-a4cd-43c93ccbb168)
 
 해싱된 비밀번호 문자열을 BigInteger(10진법)로 받습니다. 10진법짜리 숫자를 String.format과 "%0128x" 통해 16진법으로 바꿔줍니다.
 
@@ -130,7 +130,7 @@
 
 <h2>SALT 난수 생성</h2>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/8adb0943-e8f7-49dc-a1d9-c9be1c2027a2)
+>![image](https://github.com/user-attachments/assets/8adb0943-e8f7-49dc-a1d9-c9be1c2027a2)
 
 임의의 대문자 + 숫자 + 특수문자의 배열을 지정해주고, 빈 문자열 salt를 선언해줍니다. 문자열을 동적으로 생성하기 위한 StringBuilder 객체 sb를 생성합니다. 길이는 8로 설정했습니다. 아까 지정했던 문자 구성 saltCharacters의 길이(saltCharacters.length())를 범위로 사용하여서 saltCharacters.charAt(...)랜덤한 인덱스를 선택하고 이것에 해당하는 문자를 가져옵니다. 가져온 문자는 sb 객체에 append 메서드를 사용하여 문자열에 추가됩니다. 결과적으로 for 루프를 통해서 8자의 랜덤한 문자열이 sb에 추가되고, sb.toString()으로 문자열로 변환할 수 있습니다. 이것을 salt값으로 set해준 다음, 해싱을 10000회 반복 처리 해주게 됩니다. 그 해싱된 값을 유저 패스워드 컬럼인 employee_userpw에 set시켜줍니다.
 
@@ -145,17 +145,17 @@
 
 <h3>전체</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/18dfb086-a9ad-4304-a4c0-ae2ab1839613)
+![image](https://github.com/user-attachments/assets/18dfb086-a9ad-4304-a4c0-ae2ab1839613)
 <br><br>
 
 <h3>부서별</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/ccdbfda8-5b56-4795-a88b-1b5b50faae30)
+![image](https://github.com/user-attachments/assets/ccdbfda8-5b56-4795-a88b-1b5b50faae30)
 <br>
 <br>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/29c23986-b9c0-4b6c-98f7-3811c15f8bb9)
->![image](https://github.com/wondon1330/groupware/assets/134644570/dc7cd97e-0ef2-44e0-a093-b2b5d7e33293)
+>![image](https://github.com/user-attachments/assets/29c23986-b9c0-4b6c-98f7-3811c15f8bb9)
+>![image](https://github.com/user-attachments/assets/dc7cd97e-0ef2-44e0-a093-b2b5d7e33293)
 <br>
 
     function filterByDepartment(department) {
@@ -184,15 +184,15 @@
 
 <h3>결재 승인 신청서 작성 완료한 내용 -> 자동으로 양식에 맞춰 PDF로 변환 후 다운로드(CDN)</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/52e6e3e6-e671-4fd6-b154-30cf1e46ddb2)
+![image](https://github.com/user-attachments/assets/52e6e3e6-e671-4fd6-b154-30cf1e46ddb2)
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/c1dc854e-effb-482e-8ac2-45fa06371bad)
+>![image](https://github.com/user-attachments/assets/c1dc854e-effb-482e-8ac2-45fa06371bad)
 
 기능 API를 사용하여 HTML을 PNG 이미지로 변환 시킨 것을 기반으로 .PDF를 생성해줍니다. CSS 스타일링이 가능합니다.
 <br>
 <br>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/ee92cc2e-99e7-4bf7-9df8-fec5b80f0a46)
+>![image](https://github.com/user-attachments/assets/ee92cc2e-99e7-4bf7-9df8-fec5b80f0a46)
 
 어떠한 양식이든 원하는 폼으로 PDF 파일로의 변환이 가능합니다.
 <br>
@@ -200,8 +200,8 @@
 
 <h3>제한적 조회 및 직접 다운로드</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/f8f7fa17-971a-493b-adf6-749cae522ce2)
-![image](https://github.com/wondon1330/groupware/assets/134644570/130b5df7-9a26-4b8b-8b53-fd7c81804609)
+![image](https://github.com/user-attachments/assets/f8f7fa17-971a-493b-adf6-749cae522ce2)
+![image](https://github.com/user-attachments/assets/130b5df7-9a26-4b8b-8b53-fd7c81804609)
 
 결재승인목록 기록을 조회하는 화면입니다. 신청서 작성 시에 첨부했던 파일 그대로를 다운로드 받을 수 있습니다.
 <br>
@@ -211,11 +211,11 @@
 
 <h3>회원 정보 수정</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/0d81f607-ce5d-4100-9989-562a90d79e0f)
+![image](https://github.com/user-attachments/assets/0d81f607-ce5d-4100-9989-562a90d79e0f)
 
 <h3>프로필 사진 추가, 변경</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/ec7ec740-06db-4327-91bf-5a0bf3ecaf61)
+![image](https://github.com/user-attachments/assets/ec7ec740-06db-4327-91bf-5a0bf3ecaf61)
 
 프로필 사진 추가시, <b>Modal</b> 창을 띄워서  비동기 방식으로 처리할 수 있도록 만들었습니다.
 프로필 사진을 추가하면 전에 있던 사진 파일은 Server에서도 삭제시킵니다.
@@ -225,7 +225,7 @@
 
 <h3>복구 이메일 추가 후 비밀번호 분실 시 재설정 가능</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/fdcdada4-880b-4861-a51d-54de9334088f)
+![image](https://github.com/user-attachments/assets/fdcdada4-880b-4861-a51d-54de9334088f)
 
 사용자가 복구 이메일을 입력 후 저장합니다(이후 임시 비밀번호 수신시 필요한 작업).
 
@@ -233,7 +233,7 @@
 
 <h3>아이디와 입력한 복구 이메일이 일치할 경우에만 임시 비밀번호 발송</h3>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/1bb556e8-bf70-445d-8071-9921715617dd)
+>![image](https://github.com/user-attachments/assets/1bb556e8-bf70-445d-8071-9921715617dd)
 
 회원이 비밀번호 분실시 추가해놓았던 복구 이메일로 임시 비밀번호를 발송 받게 됩니다. 이 과정에서 기존의 솔트값은 또 다른 무작위의 값으로 변경되며, 이 임시비밀번호도 해시(솔트 + 키 스트레칭) 처리되어 DB에 Update됩니다.
 
@@ -241,7 +241,7 @@
 
 <h3>임시 비밀번호 난수 생성</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/72dad555-cfe8-4a93-a07f-a98a016a5a07)
+![image](https://github.com/user-attachments/assets/72dad555-cfe8-4a93-a07f-a98a016a5a07)
 
 무작위 임시 비밀번호를 만드는 코드입니다. 위의 경우에도 무작위 솔트 값을 만들 때와 비슷하게 작동합니다.
 <br>
@@ -249,8 +249,8 @@
 
 <h3>이메일 발송</h3>
 
->![image](https://github.com/wondon1330/groupware/assets/134644570/36fbac3d-a3c1-446c-b405-3a7135c294dc)
->![image](https://github.com/wondon1330/groupware/assets/134644570/72169690-12a7-4a36-8fcf-1afe3a372e15)
+>![image](https://github.com/user-attachments/assets/36fbac3d-a3c1-446c-b405-3a7135c294dc)
+>![image](https://github.com/user-attachments/assets/72169690-12a7-4a36-8fcf-1afe3a372e15)
 
 메일 발송 용도의 계정 정보(아이디/비밀번호)가 담긴 txt 파일을 임의의 경로(src/main/resources/)에 넣어둔 다음, 경로 지정과 계정 정보 불러오기, 환경설정을 통한 SMTP 활용법입니다.
 
@@ -260,7 +260,7 @@
 
 <h3>발송된 임시 비밀번호로 로그인</h3>
 
-![image](https://github.com/wondon1330/groupware/assets/134644570/2929d94a-2d67-4d7f-bbbd-e3d0d82ab61c)
+![image](https://github.com/user-attachments/assets/2929d94a-2d67-4d7f-bbbd-e3d0d82ab61c)
 
 사용자 개인의 복구 이메일 주소로 발송된 <b>임시 비밀번호</b>로 <b>로그인</b>이 가능합니다.
 <hr>
